@@ -1,0 +1,59 @@
+# ==============================================================================
+# GITIGNORE PARA PROYECTO DE MACHINE LEARNING (PREDICCIÓN CARDÍACA)
+# ==============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Entornos Virtuales ---
+.venv/
+venv/
+ENV/
+env/
+pip-selfcheck.json
+
+# --- Jupyter Notebooks & IDEs ---
+.ipynb_checkpoints
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# --- Archivos del Sistema Operativo ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# --- Datos y Resultados de Machine Learning ---
+# Ignoramos todos los reportes, imágenes y modelos entrenados generados automáticamente
+resultados/*
+
+# Excepto el archivo de persistencia de la carpeta resultados (si se crea un .gitkeep)
+!resultados/.gitkeep

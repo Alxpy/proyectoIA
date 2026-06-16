@@ -1,0 +1,292 @@
+# Software de Predicción de Enfermedades Cardíacas con Machine Learning
+
+## Descripción
+
+Este proyecto implementa un sistema inteligente para la predicción de enfermedades cardíacas utilizando técnicas de Machine Learning, Algoritmos Genéticos, PCA, LDA y Redes Neuronales Artificiales.
+
+El sistema realiza el ciclo completo de análisis de datos:
+
+1. Gestión del Dataset.
+2. Preprocesamiento de datos.
+3. Análisis Exploratorio (EDA).
+4. Selección de características mediante Algoritmo Genético.
+5. Reducción de dimensionalidad con PCA y LDA.
+6. Entrenamiento de modelos de Machine Learning.
+7. Evaluación mediante múltiples métricas.
+8. Ranking de variables.
+9. Generación de reportes y gráficos.
+10. Agente inteligente de predicción.
+
+---
+
+## Dataset Utilizado
+
+**Heart Disease Dataset (UCI Machine Learning Repository)**
+
+Variable objetivo:
+
+- `target = 1` → Paciente con enfermedad cardíaca.
+- `target = 0` → Paciente sin enfermedad cardíaca.
+
+---
+
+## Tecnologías Utilizadas
+
+- Python 3.10+
+- Pandas
+- NumPy
+- Scikit-Learn
+- Imbalanced-Learn (SMOTE)
+- DEAP (Algoritmos Genéticos)
+- Matplotlib
+- Seaborn
+- Joblib
+- OpenPyXL
+
+---
+
+## Funcionalidades Implementadas
+
+### Gestión de Datos
+
+- Carga del dataset.
+- Estadísticas descriptivas.
+- Distribución de clases.
+- Descripción de variables.
+
+### Preprocesamiento
+
+- Eliminación de duplicados.
+- Tratamiento de valores nulos.
+- Detección y eliminación de outliers.
+- Normalización con StandardScaler.
+- Balanceo de clases mediante SMOTE.
+
+### Análisis Exploratorio
+
+- Histogramas.
+- Distribución de clases.
+- Matriz de correlación.
+- Boxplots por clase.
+
+### Selección de Características
+
+- Algoritmo Genético (DEAP).
+- Fitness basado en Accuracy.
+- Evolución de generaciones.
+- Selección automática de variables.
+
+### Reducción de Dimensionalidad
+
+- PCA (95% de varianza explicada).
+- LDA para separación de clases.
+
+### Modelos Implementados
+
+#### Modelo Principal
+
+- Red Neuronal Artificial (MLPClassifier)
+
+#### Modelos de Comparación
+
+- Random Forest
+- Support Vector Machine (SVM)
+- K-Nearest Neighbors (KNN)
+- Regresión Logística
+
+### Evaluación
+
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Matriz de Confusión
+- Curva ROC
+- AUC
+
+### Experimentos
+
+- 105 ejecuciones por modelo.
+- Accuracy promedio.
+- Accuracy máximo.
+- Accuracy mínimo.
+- Desviación estándar.
+
+### Ranking de Variables
+
+- Importancia de características.
+- Ranking de variables más influyentes.
+
+### Agente Inteligente
+
+- Ingreso manual de datos.
+- Predicción automática.
+- Nivel de confianza.
+- Consenso entre modelos.
+
+---
+
+## Arquitectura del Sistema
+
+```text
+Dataset Heart Disease
+          │
+          ▼
+Preprocesamiento
+          │
+          ▼
+Algoritmo Genético
+          │
+          ▼
+PCA / LDA
+          │
+          ▼
+Red Neuronal Artificial
+          │
+          ▼
+Evaluación de Modelos
+          │
+          ▼
+Agente de Predicción
+
+---
+
+## Instalación
+
+### Clonar el repositorio
+
+```bash
+git clone <url-del-repositorio>
+cd proyecto-heart-disease
+```
+
+### Crear entorno virtual (opcional)
+
+```bash
+python -m venv venv
+```
+
+### Activar entorno virtual
+
+#### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+#### Linux / Mac
+
+```bash
+source venv/bin/activate
+```
+
+### Instalar dependencias
+
+```bash
+pip install pandas numpy scikit-learn imbalanced-learn deap joblib matplotlib seaborn openpyxl
+```
+
+---
+
+## Estructura del Proyecto
+
+```text
+Proyecto/
+│
+├── main.py
+├── run_agent.py
+├── heart.csv
+│
+├── resultados/
+│   ├── dataset_preprocesado.csv
+│   ├── metricas.json
+│   ├── reporte.txt
+│   ├── resultados.xlsx
+│   ├── modelo_rna.pkl
+│   ├── modelo_rf.pkl
+│   ├── scaler.pkl
+│   ├── idx_sel.pkl
+│   └── gráficos generados
+│
+└── README.md
+```
+
+---
+
+## Ejecución
+
+Asegúrese de que el archivo `heart.csv` se encuentre en la raíz del proyecto.
+
+### Flujo completo (Entrenamiento + Evaluación + Agente)
+
+Ejecutar:
+
+```bash
+python main.py
+```
+
+o
+
+```bash
+py main.py
+```
+
+### Ejecutar únicamente el Agente de Predicción
+
+Si ya ha entrenado los modelos al menos una vez, puede iniciar directamente el agente interactivo (sin pasar por el entrenamiento ni la selección de variables) ejecutando:
+
+```bash
+python run_agent.py
+```
+
+o
+
+```bash
+py run_agent.py
+```
+
+---
+
+## Archivos Generados
+
+El sistema genera automáticamente:
+
+### Reportes
+
+* `metricas.json`
+* `reporte.txt`
+* `resultados.xlsx`
+
+### Modelos
+
+* `modelo_rna.pkl`
+* `modelo_rf.pkl`
+* `scaler.pkl`
+* `idx_sel.pkl`
+
+### Visualizaciones
+
+* Histogramas
+* Matriz de correlación
+* Evolución del algoritmo genético
+* PCA
+* LDA
+* Curvas ROC
+* Matrices de confusión
+* Ranking de variables
+* Comparación de modelos
+
+---
+
+## Métricas Evaluadas
+
+* Accuracy
+* Precision
+* Recall
+* F1-Score
+* Matriz de Confusión
+* ROC-AUC
+
+---
+
+#
